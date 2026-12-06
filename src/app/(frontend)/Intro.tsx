@@ -16,10 +16,7 @@ export function Intro() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (!root.hasAttribute("data-intro")) {
-      setPhase("done");
-      return;
-    }
+    if (!root.hasAttribute("data-intro")) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const leave = window.setTimeout(() => setPhase("leaving"), HOLD_MS);
