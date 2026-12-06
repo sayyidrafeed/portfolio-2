@@ -19,7 +19,7 @@ export type Project = {
   href: string;
 };
 
-export type ChannelPlatform = "email" | "linkedin" | "github" | "x" | "resume";
+export type ChannelPlatform = "email" | "linkedin" | "github" | "x";
 
 export type Channel = {
   platform: ChannelPlatform;
@@ -118,9 +118,4 @@ export const channels: Channel[] = [
   },
   { platform: "github", label: "GitHub", href: "https://github.com/sayyidrafeed" },
   { platform: "x", label: "X", href: "https://x.com/m_rafee26359" },
-  {
-    platform: "resume",
-    label: "Resume",
-    href: "https://docs.google.com/document/d/1PN5gVPJgzfczoVWd-vnpKEg2MD7K1gCcFqcT6a6WBRM/edit?usp=sharing",
-  },
 ];

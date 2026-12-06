@@ -11,7 +11,6 @@ const brandPaths: Partial<Record<ChannelPlatform, string>> = {
 
 const outlinePaths: Partial<Record<ChannelPlatform, string>> = {
   email: "M3.5 5.5h17v13h-17zM4 6l8 6.5L20 6",
-  resume: "M6 2.75h8.5l4.5 4.5v14H6zM14.25 2.75v4.75H19M9 12h7M9 15.5h7",
 };
 
 export function ChannelIcon({ platform }: { platform: ChannelPlatform }) {
