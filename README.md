@@ -5,7 +5,7 @@ until a separate content decision is made.
 
 ## Stack
 
-- Bun 1.4.5
+- Bun 1.5.0
 - Next.js 16 and React 19
 - Static export to out/
 - Vercel static hosting or an Nginx Docker image
