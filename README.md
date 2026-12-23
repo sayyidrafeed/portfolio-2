@@ -1,7 +1,9 @@
 # Portfolio
 
-A static portfolio scaffold built with Next.js. Portfolio content is intentionally edited in code
-until a separate content decision is made.
+Rafee's personal site, live at https://sayyidrafee.com. It is one page: a name and tagline,
+four selected projects (Siera, Dignition, Thya and NalarX) with their stacks and links, and contact
+links. Next.js exports it as static files, and the live site serves them from the Nginx image built
+here.
 
 ## Stack
 
@@ -19,8 +21,8 @@ bun ci
 bun run dev
 ```
 
-Open http://localhost:3000. SITE_URL is required when building the static output and should be the
-canonical URL for the deployment.
+Open http://localhost:3000. The dev server and the build both need SITE_URL. For a
+deployment, set it to the site's canonical URL.
 
 ## Commands
 
@@ -33,13 +35,16 @@ canonical URL for the deployment.
 | bun run typecheck    | Run TypeScript without emitting files                            |
 | bun run quality      | Run formatting, linting, type checking, and the production build |
 
-There is no CMS, database, API route, test runner, or browser automation in this scaffold.
+There is no CMS, database, API route, test runner, or browser automation in this repository.
 
-## Manual content
+## Editing content
 
-The current public page is a deliberately small scaffold. Edit the App Router files directly when
-adding portfolio content. Keep content close to its owning page until a shared typed content module
-is justified by more than one consumer.
+`src/app/(frontend)/content.ts` holds the name, role, tagline, intro, projects, and contact links.
+The page, the metadata, and the JSON-LD all read it. Two things live elsewhere:
+
+- `WorkMock.tsx` draws each project's preview. Its numbers are made up.
+- `opengraph-image.png` and `opengraph-image.alt.txt` repeat the name, role, and tagline, so update
+  them by hand when those change.
 
 ## Static build
 
