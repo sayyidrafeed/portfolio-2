@@ -272,7 +272,7 @@ function ThyaMock() {
   );
 }
 
-const BARS = [62, 70, 66, 74, 71, 68, 41];
+const BARS = [62, 70, 66, 74, 71, 68, 50];
 
 function NalarMock() {
   return (
@@ -280,9 +280,9 @@ function NalarMock() {
       <Layer className={styles.nalarCard} delay={100}>
         <p className={styles.nalarMeta}>Nalar · CEO Agent</p>
         <p className={styles.nalarAsk}>Why did revenue drop this week?</p>
-        <p className={styles.nalarAnswer}>Revenue fell Rp 67 jt, mostly from returns.</p>
+        <p className={styles.nalarAnswer}>Revenue fell Rp 67 jt, mostly from fewer orders.</p>
         <p className={styles.nalarBody}>
-          Returns at SHP-STORE-02 rose to 3.1%, twice last week&apos;s rate.
+          Orders at SHP-STORE-02 fell to 104, half last week&apos;s count.
         </p>
         <div className={styles.nalarChart}>
           {BARS.map((height, index) => (
@@ -294,8 +294,8 @@ function NalarMock() {
           ))}
         </div>
         <p className={styles.nalarSources}>
-          <span>sales_orders · 214 rows</span>
-          <span>returns · 38 rows</span>
+          <span>sales_orders · 870 rows</span>
+          <span>stores · 6 rows</span>
         </p>
       </Layer>
 
@@ -305,10 +305,10 @@ function NalarMock() {
         <p className={styles.nalarDelta}>−Rp 67 jt vs last week</p>
       </Layer>
 
-      <Layer className={styles.nalarReturn} delay={420}>
-        <p className={styles.nalarReturnLabel}>Return rate</p>
-        <p className={styles.nalarReturnValue}>3.1%</p>
-        <p className={styles.nalarReturnStore}>SHP-STORE-02</p>
+      <Layer className={styles.nalarStore} delay={420}>
+        <p className={styles.nalarStoreLabel}>Orders this week</p>
+        <p className={styles.nalarStoreValue}>104</p>
+        <p className={styles.nalarStoreName}>SHP-STORE-02</p>
       </Layer>
     </div>
   );
