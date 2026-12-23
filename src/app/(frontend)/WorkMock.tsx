@@ -149,6 +149,21 @@ const CALENDAR: [number, string[]][] = [
   [31, []],
 ];
 
+function BookIcon() {
+  return (
+    <svg aria-hidden="true" focusable="false" height="1.5em" viewBox="0 0 24 24" width="1.5em">
+      <path
+        d="M12 5v16M20 19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a5 5 0 0 0-4 2 5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
 function DignitionMock() {
   return (
     <div className={`${styles.art} ${styles.dignition} ${spaceGrotesk.variable}`}>
@@ -163,7 +178,9 @@ function DignitionMock() {
           ["Frontend Web", "Frontend", "2", "28"],
         ].map(([name, track, mentors, mentees], index) => (
           <div className={styles.digRow} data-active={index === 0 ? "" : undefined} key={name}>
-            <span className={styles.digBook}>▯</span>
+            <span className={styles.digBook}>
+              <BookIcon />
+            </span>
             <div>
               <p className={styles.digName}>{name}</p>
               <p className={styles.digMuted}>{track}</p>
