@@ -33,7 +33,7 @@ export const profile = {
   role: "Product Engineer",
   tagline: "Happy to solve product / engineering problems.",
   intro:
-    "I plan products at NalarX and build next to the engineers who ship them. I also mentor developers at Veterantech and keep side projects around to practise system design.",
+    "I plan products at NalarX and build next to the engineers who ship them. I also mentor developers at Veterantech and keep side projects around to practice system design.",
 };
 
 const tech = {
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     name: "Thya",
     preview: "thya",
     summary:
-      "An AI assistant on WhatsApp for small food and beverage owners, built for .id DeveloperDay 2026. Ask how much profit you made this week and get your own numbers back, explained in one line.",
+      "An AI assistant on WhatsApp for owners of small food and beverage businesses, built for .id DeveloperDay 2026. Ask how much profit you made this week and get your own numbers back, explained in one line.",
     stack: [tech.waba, tech.elysia, tech.aiSdk, tech.pgvector],
     href: "https://thya.sayyidrafee.com",
   },
