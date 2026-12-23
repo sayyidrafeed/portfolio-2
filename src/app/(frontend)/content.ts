@@ -93,7 +93,7 @@ export const projects: Project[] = [
     summary:
       "An AI assistant on WhatsApp for small food and beverage owners, built for .id DeveloperDay 2026. Ask how much profit you made this week and get your own numbers back, explained in one line.",
     stack: [tech.waba, tech.elysia, tech.aiSdk, tech.pgvector],
-    href: "https://thya.veterantech.id",
+    href: "https://thya.sayyidrafee.com",
   },
   {
     name: "NalarX",
