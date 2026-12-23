@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository is a static foundation for a personal portfolio. Content and visual direction are
+This repository is a personal portfolio, built as a static site. Content and visual direction are
 added manually through code. There is no CMS, database, API server, upload pipeline, or runtime
 application state.
 
@@ -31,7 +31,8 @@ Registry for Dokploy to pull when `PUBLISH_IMAGE=true` is enabled.
 
 ## Boundaries
 
-- src/app/(frontend) owns the public website shell and future portfolio routes.
+- src/app/(frontend) owns the public page, with its components, styles, and motion. Its content.ts
+  module holds the profile, project, and contact link content.
 - src/lib/site-url.ts validates the build-time SITE_URL used by metadata, robots, and sitemap.
 - public/ owns static assets.
 - vercel.json and nginx/default.conf own host-level security headers.
@@ -62,6 +63,5 @@ visual acceptance on every viewport or deployment configuration.
 
 ## Deferred decisions
 
-Portfolio content models, shared content modules, design tokens, component libraries, motion,
-analytics, forms, search, and any backend integration remain deferred until they have a concrete
-product need.
+Component libraries, analytics, forms, search, and any backend integration remain deferred until
+they have a concrete product need.
