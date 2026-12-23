@@ -79,7 +79,7 @@ export function SiteMenu({ channels }: { channels: Channel[] }) {
         <span aria-hidden="true" className={styles.menuIcon} />
       </button>
 
-      <nav aria-label="Channels" className={styles.menuPanel} id="site-menu" inert={!open}>
+      <nav aria-label="Contact links" className={styles.menuPanel} id="site-menu" inert={!open}>
         <ul>
           {channels.map((channel, index) => (
             <li
