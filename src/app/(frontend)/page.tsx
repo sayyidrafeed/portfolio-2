@@ -5,12 +5,15 @@ import { getSiteURL } from "@/lib/site-url";
 import { CollapsingName } from "./CollapsingName";
 import { ChannelIcon } from "./ChannelIcon";
 import { channelTargetProps, channels, profile, projects } from "./content";
+import { CopyrightYear } from "./CopyrightYear";
 import { FoldOrb } from "./FoldOrb";
 import { Intro } from "./Intro";
 import { LiquidStage } from "./LiquidStage";
 import styles from "./page.module.css";
 import { SiteMenu } from "./SiteMenu";
 import { WorkSteps } from "./WorkSteps";
+
+const buildYear = new Date().getFullYear();
 
 function ArrowIcon() {
   return (
@@ -105,7 +108,9 @@ export default function HomePage() {
           ))}
         </ul>
         <div className={styles.footerBase}>
-          <p className={styles.label}>© 2026 {profile.fullName}</p>
+          <p className={styles.label}>
+            © <CopyrightYear buildYear={buildYear} /> {profile.fullName}
+          </p>
           <p className={styles.label}>
             Orb shader by{" "}
             <a href="https://x.com/XorDev" rel="noreferrer" target="_blank">
