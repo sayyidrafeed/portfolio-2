@@ -99,7 +99,7 @@ export const projects: Project[] = [
     name: "NalarX",
     preview: "nalarx",
     summary:
-      "A vertical AI workspace. Companies ask questions about their business data and get answers with the source attached.",
+      "Secure AI agents for your company. They work in the systems you already run, follow your approvals and keep your data in your environment.",
     stack: [tech.nalar],
     href: "https://nalarx.com",
   },
