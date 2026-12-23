@@ -327,6 +327,7 @@ export function WorkMock({ preview }: { preview: ProjectPreview }) {
     // The mocks carry made-up numbers, so keep them out of search snippets.
     <div aria-hidden="true" className={styles.stage} data-nosnippet="" data-preview={preview}>
       <Mock />
+      <p className={styles.example}>Example data</p>
     </div>
   );
 }
