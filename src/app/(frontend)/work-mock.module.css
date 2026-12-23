@@ -120,7 +120,7 @@
   left: calc(100cqw * 3 / 64);
   display: flex;
   align-items: center;
-  height: calc(100cqw * 3 / 64);
+  height: calc(100cqw * 2.6 / 64);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: clamp(9px, 1.8cqw, 11px);
   color: var(--muted);
