@@ -164,6 +164,21 @@ function BookIcon() {
   );
 }
 
+function UsersIcon() {
+  return (
+    <svg aria-hidden="true" focusable="false" height="2.4em" viewBox="0 0 24 24" width="2.4em">
+      <path
+        d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+    </svg>
+  );
+}
+
 function DignitionMock() {
   return (
     <div className={`${styles.art} ${styles.dignition} ${spaceGrotesk.variable}`}>
@@ -194,7 +209,9 @@ function DignitionMock() {
       </Layer>
 
       <Layer className={styles.digKpi} delay={260}>
-        <span className={styles.digTile}>◍</span>
+        <span className={styles.digTile}>
+          <UsersIcon />
+        </span>
         <div>
           <p className={styles.digMuted}>Mentee</p>
           <p className={styles.digValue}>743</p>
