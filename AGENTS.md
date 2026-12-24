@@ -34,10 +34,11 @@
 - Vercel serves the static export directly.
 - Docker serves the same export through Nginx.
 - CI quality gates live in `.github/workflows/ci.yml` and run for pull requests and `main`.
-- The image publish workflow is opt-in through `PUBLISH_IMAGE=true`; it publishes to GHCR only after CI passes.
+- The `publish` job in the same file is opt-in through `PUBLISH_IMAGE=true`; it runs only on `main`, after
+  the check jobs pass, and pushes the export they built to GHCR.
 - The published image is `ghcr.io/sayyidrafeed/portfolio`, built for `https://sayyidrafee.com`
   unless the `DOKPLOY_SITE_URL` repository variable overrides it.
-- After a publish, the workflow posts to the `DOKPLOY_WEBHOOK_URL` secret to redeploy Dokploy; it
+- After a publish, the job posts to the `DOKPLOY_WEBHOOK_URL` secret to redeploy Dokploy; it
   is skipped when the secret is unset.
 - Keep security headers aligned between vercel.json and nginx/default.conf.
 

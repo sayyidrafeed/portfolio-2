@@ -13,7 +13,8 @@ jobs:
     name: Quality gates
     runs-on: ubuntu-latest
     env:
-      SITE_URL: http://127.0.0.1:3000
+      # Baked into canonical, Open Graph, JSON-LD, robots.txt and the sitemap at build time.
+      SITE_URL: ${{ vars.DOKPLOY_SITE_URL || 'https://sayyidrafee.com' }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -24,4 +25,71 @@ jobs:
       - run: bun run lint
       - run: bun run typecheck
       - run: bun run build
+      - name: Hand the export to the publish job
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out
+
+  image:
+    name: Image build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - run: docker build --build-arg SITE_URL=http://127.0.0.1:3000 --tag portfolio:test .
+
+  publish:
+    name: Publish Dokploy image
+    needs: [verify, image]
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_IMAGE == 'true'
+    concurrency:
+      cancel-in-progress: false
+      group: portfolio-main-publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/portfolio
+      DOKPLOY_WEBHOOK_URL: ${{ secrets.DOKPLOY_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the export the quality gates built
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: out
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Extract image metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE_NAME }}
+          tags: |
+            type=raw,value=sha-${{ github.sha }}
+            type=raw,value=main
+      # The runner's Docker stores images in containerd, so it can add provenance and SBOM without Buildx setup.
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          build-contexts: site=out
+          context: .
+          labels: ${{ steps.meta.outputs.labels }}
+          platforms: linux/amd64,linux/arm64
+          provenance: true
+          push: true
+          sbom: true
+          tags: ${{ steps.meta.outputs.tags }}
+      # A bare POST to the Dokploy deploy webhook redeploys the configured image (Auto Deploy must be on).
+      - name: Trigger Dokploy deployment
+        if: ${{ env.DOKPLOY_WEBHOOK_URL != '' }}
+        run: |
+          curl -fsS --retry 2 -X POST "$DOKPLOY_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d '{}'
