@@ -37,8 +37,8 @@ Registry for Dokploy to pull when `PUBLISH_IMAGE=true` is enabled.
 - public/ owns static assets.
 - vercel.json and nginx/default.conf own host-level security headers.
 - Dockerfile owns the reproducible static container build.
-- .github/workflows/ci.yml owns quality gates and Docker build validation.
-- .github/workflows/publish-image.yml owns the opt-in main-branch image publish.
+- .github/workflows/ci.yml owns quality gates, Docker build validation, and the opt-in main-branch
+  image publish.
 - AGENTS.md owns project-specific implementation and verification rules.
 
 There are no route handlers. /api, /studio, database configuration, migrations, and server runtime

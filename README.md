@@ -77,16 +77,18 @@ have the same baseline behavior.
 Connect this repository to the Vercel project and set SITE_URL in the Vercel project environment.
 Vercel then runs bun ci and bun run build, and serves the generated static output without a function
 or database.
-Require the `CI / Quality gates` check in GitHub branch protection if merges to `main` must pass the
-quality workflow first.
+Require the `CI / Quality gates` and `CI / Image build` checks in GitHub branch protection if merges
+to `main` must pass the quality workflow first.
 
 ## CI and Dokploy image flow
 
 The CI workflow runs format, lint, typecheck, static build, and Docker build quality gates for pull
-requests and `main`. Vercel can deploy independently through its Git integration.
+requests and `main`. The Docker build runs in its own job beside the others. Vercel can deploy
+independently through its Git integration.
 
-The GHCR publish workflow is opt-in. Set the GitHub repository variable `PUBLISH_IMAGE=true` to
-enable it. The image publish runs only after the CI workflow passes on `main`.
+The GHCR publish job in the CI workflow is opt-in. Set the GitHub repository variable
+`PUBLISH_IMAGE=true` to enable it. It runs only on `main`, after both check jobs pass, and wraps the
+export the quality gates built instead of building it again.
 
 The image builds with `SITE_URL=https://sayyidrafee.com`, which ends up in the canonical URL, Open
 Graph tags, JSON-LD, robots.txt, and the sitemap. To publish for another domain, set the
@@ -100,7 +102,7 @@ image names are:
 
 To redeploy automatically after each publish, turn on Auto Deploy for the application in Dokploy
 and store its deploy webhook URL (Deployments tab) as the repository secret `DOKPLOY_WEBHOOK_URL`.
-The publish workflow posts to that URL once the image is pushed, and Dokploy pulls the configured
+The publish job posts to that URL once the image is pushed, and Dokploy pulls the configured
 image again. Without the secret the step is skipped.
 
 Configure Dokploy to pull the GHCR image. The main tag is convenient for automatic updates. A SHA
